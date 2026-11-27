@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.vcxproj.filters.user
+# Build output
+build/
+x64/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+# Logs and local files (logs contain your Windows user name)
+*.log
+*.zip

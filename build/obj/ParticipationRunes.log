@@ -1,0 +1,8 @@
+﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(550,5): warning MSB8028: The intermediate directory (C:\Users\Moon\Documents\Bloodmoon project assorted\dll testing\ParticipationRunes\build\obj\) contains files shared from another project (ParticipationRunes.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  dllmain.cpp
+  buffer.c
+  hook.c
+  trampoline.c
+  hde64.c
+  Generating Code...
+  ParticipationRunes.vcxproj -> C:\Users\Moon\Documents\Bloodmoon project assorted\dll testing\ParticipationRunes\build\ParticipationRunes.dll
