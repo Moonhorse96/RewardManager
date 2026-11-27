@@ -1,0 +1,54 @@
+name: build
+
+# Builds RewardManager.dll from the public source, on a GitHub-hosted Windows machine.
+# Runs when you push a version tag (for example v0.8.0) or when you start it by hand from the Actions tab.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write        # attach files to the release
+  id-token: write        # needed for the build attestation
+  attestations: write    # build attestation (proof that the DLL was built from this repository)
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        run: msbuild RewardManager.vcxproj /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Package and hash
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build\RewardManager.dll, RewardManager.ini, LICENSE, README.md dist\
+          $h = Get-FileHash dist\RewardManager.dll -Algorithm SHA256
+          "$($h.Hash.ToLower())  RewardManager.dll" | Out-File -Encoding ascii SHA256SUMS.txt
+          Write-Host "SHA-256 of RewardManager.dll: $($h.Hash.ToLower())"
+          Compress-Archive -Path dist\* -DestinationPath "RewardManager-${{ github.ref_name }}.zip"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/RewardManager.dll
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RewardManager
+          path: |
+            RewardManager-*.zip
+            SHA256SUMS.txt
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            RewardManager-*.zip
+            SHA256SUMS.txt
