@@ -34,7 +34,7 @@ The mod only works with the Nightreign version it was made for (`nightreign.exe`
 * This DLL will not enable PVP. You'll have to implement it through other means. It is merely meant to balance Dormant Powers and other rewards.
 * Seamless Co-op is buggy and can produce bugs unrelated to this mod, but they may appear to be a malfunction of this mod's design.
 * For the PvP drop, poison/bleed damage and hits below `PvpMinDamage` do not count as taking part.
-* Bleed, Frost, Restage and Iron Eye Mark pop do not count towards your own share of damage dealt. 
+* Bleed, Frost, Restage and Iron Eye Mark pop do not count towards your own share of damage dealt.
 * A player who is downed (0 HP) does not receive the PvP drop copy while downed.
 * Lobbies larger than 6 players are untested.
 
@@ -46,7 +46,7 @@ Set `LogLevel=2` in `RewardManager.ini`, reproduce the problem, and attach `Rewa
 
 Needs Visual Studio (Community is enough) with the "Desktop development with C++" workload.
 
-1. Clone the repository. [MinHook](https://github.com/TsudaKageyu/minhook) must be in `third\_party/minhook` (the `include` and `src` folders and its `LICENSE.txt`).
+1. Clone the repository. [MinHook](https://github.com/TsudaKageyu/minhook) must be in `third\\\_party/minhook` (the `include` and `src` folders and its `LICENSE.txt`).
 2. Open `RewardManager.slnx` (or run `msbuild RewardManager.vcxproj /p:Configuration=Release /p:Platform=x64`).
 3. The DLL is written to `build/RewardManager.dll`.
 
@@ -58,15 +58,17 @@ The release files are built by GitHub Actions from the public source, so the bui
 Get-FileHash RewardManager.dll -Algorithm SHA256
 ```
 
-The build also creates an artifact attestation. With the GitHub CLI you can check that the DLL was built from this repository: `gh attestation verify RewardManager.dll --repo OWNER/REPO` (replace `OWNER/REPO` with this repository).
+The build also creates an artifact attestation. With the GitHub CLI you can check that the DLL was built from this repository: `gh attestation verify RewardManager.dll --repo Moonhorse96/RewardManager
 
 Antivirus programs sometimes flag mods that change another program's memory, even when they are harmless. This mod does exactly that by design (it patches the game in memory), so a false positive is possible. The source is here for you to read, and you can build the DLL yourself.
 
 ## Credits and license
 
 * This project is released under the MIT License (see `LICENSE`).
-* It uses [MinHook](https://github.com/TsudaKageyu/minhook) by Tsuda Kageyu (BSD 2-Clause, see `third\_party/minhook/LICENSE.txt`).
+* It uses [MinHook](https://github.com/TsudaKageyu/minhook) by Tsuda Kageyu (BSD 2-Clause, see `third\\\_party/minhook/LICENSE.txt`).
 * Made to be used with Seamless Co-op and Nightreign 6 Player Fixes, they belong to their authors, are not included here, and this project is not affiliated with them.
+* https://www.nexusmods.com/eldenringnightreign/mods/3
+* https://www.nexusmods.com/eldenringnightreign/mods/596
 
 ## Disclaimer
 
